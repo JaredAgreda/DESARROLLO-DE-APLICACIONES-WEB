@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dulce Hogar - Pastelería Artesanal</title>
+
+    <!-- Bootstrap 5 (CSS) mediante CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Tipografía de Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Pacifico&display=swap" rel="stylesheet">
+
+    <!-- Estilos CSS3 personalizados -->
+    <style>
+        :root {
+            --color-principal: #c2185b;
+            --color-oscuro: #6a0f36;
+            --color-claro: #fff4f0;
+            --color-acento: #ffb74d;
+            --color-texto: #3b2a2f;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Poppins', Arial, sans-serif;
+            color: var(--color-texto);
+            background-color: var(--color-claro);
+        }
+
+        /* Encabezado y menú */
+        .encabezado {
+            background-color: var(--color-oscuro);
+            border-bottom: 4px solid var(--color-acento);
+        }
+        .encabezado h1 {
+            font-family: 'Pacifico', cursive;
+            color: #fff;
+            font-size: 2.2rem;
+            margin: 0;
+            padding: 1rem 0 0.25rem;
+            text-align: center;
+        }
+        .navbar .nav-link {
+            color: #fff;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+        .navbar .nav-link:hover { color: var(--color-acento); }
+
+        /* Sección Inicio */
+        .hero {
+            background: linear-gradient(135deg, var(--color-principal), var(--color-oscuro));
+            color: #fff;
+            padding: 5rem 1rem;
+            border-radius: 0 0 30px 30px;
+        }
+        .hero h2 { font-weight: 700; font-size: 2.8rem; }
+        .hero p { font-size: 1.15rem; max-width: 700px; margin: 1rem auto 2rem; }
+
+        /* Títulos de sección */
+        .titulo-seccion {
+            color: var(--color-oscuro);
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+        .titulo-seccion::after {
+            content: "";
+            display: block;
+            width: 70px;
+            height: 4px;
+            background-color: var(--color-acento);
+            border-radius: 2px;
+            margin: 0.6rem auto 0;
+        }
+
+        /* Botones personalizados */
+        .btn-dulce {
+            background-color: var(--color-acento);
+            color: var(--color-oscuro);
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            padding: 0.7rem 1.8rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .btn-dulce:hover {
+            background-color: #ffa726;
+            color: var(--color-oscuro);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
+        }
+        .btn-rosa {
+            background-color: var(--color-principal);
+            color: #fff;
+            border-radius: 50px;
+            font-weight: 600;
+        }
+        .btn-rosa:hover { background-color: var(--color-oscuro); color: #fff; }
+
+        /* Quiénes Somos */
+        .imagen-borde {
+            border: 5px solid #fff;
+            border-radius: 20px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Tarjetas de productos */
+        .tarjeta-producto {
+            border: none;
+            border-radius: 18px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .tarjeta-producto:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+        }
+        .icono-producto { font-size: 3rem; }
+
+        /* Contacto */
+        .caja-contacto {
+            background-color: #fff;
+            border-radius: 18px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+        }
+
+        /* Aside */
+        .info-aside {
+            background-color: #fff;
+            border-left: 6px solid var(--color-principal);
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Pie de página */
+        .pie {
+            background-color: var(--color-oscuro);
+            color: #fff;
+            border-top: 4px solid var(--color-acento);
+        }
+
+        /* Media query: pantallas pequeñas (celulares) */
+        @media (max-width: 576px) {
+            .encabezado h1 { font-size: 1.5rem; }
+            .hero { padding: 3rem 1rem; }
+            .hero h2 { font-size: 1.8rem; }
+            .hero p { font-size: 1rem; }
+            .btn-dulce, .btn-rosa { width: 100%; margin-bottom: 0.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ENCABEZADO -->
+    <header class="encabezado">
+        <div class="container">
+            <h1>Dulce Hogar - Pastelería Artesanal</h1>
+
+            <!-- MENÚ DE NAVEGACIÓN RESPONSIVO -->
+            <nav class="navbar navbar-expand-lg navbar-dark">
+                <div class="container-fluid justify-content-center">
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#menuPrincipal" aria-controls="menuPrincipal"
+                            aria-expanded="false" aria-label="Mostrar u ocultar el menú">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                    <div class="collapse navbar-collapse justify-content-center" id="menuPrincipal">
+                        <ul class="navbar-nav text-center">
+                            <li class="nav-item"><a class="nav-link" href="#inicio">Inicio</a></li>
+                            <li class="nav-item"><a class="nav-link" href="#quienes-somos">Quiénes Somos</a></li>
+                            <li class="nav-item"><a class="nav-link" href="#servicios">Servicios o Productos</a></li>
+                            <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main>
+
+        <!-- SECCIÓN INICIO -->
+        <section id="inicio" class="hero text-center">
+            <div class="container">
+                <h2>Endulzamos tus momentos especiales</h2>
+                <p>
+                    Bienvenido a Dulce Hogar, un emprendimiento dedicado a la elaboración
+                    de pasteles, postres y bocaditos artesanales para toda ocasión. Llevamos
+                    sabor y alegría a tu mesa con productos frescos, preparados con
+                    ingredientes de calidad.
+                </p>
+                <a href="#servicios" class="btn btn-dulce btn-lg me-md-2">Ver productos</a>
+                <a href="#contacto" class="btn btn-outline-light btn-lg rounded-pill">Hacer un pedido</a>
+            </div>
+        </section>
+
+        <!-- SECCIÓN QUIÉNES SOMOS -->
+        <section id="quienes-somos" class="container py-5">
+            <h2 class="titulo-seccion">Quiénes Somos</h2>
+            <article class="row align-items-center g-4">
+                <div class="col-12 col-md-6">
+                    <p class="p-3">
+                        Dulce Hogar nació como un proyecto familiar con una idea sencilla:
+                        compartir recetas tradicionales con un toque moderno. Comenzamos
+                        preparando pasteles para cumpleaños de amigos y vecinos, y con el
+                        tiempo, gracias a la confianza de nuestros clientes, hemos crecido
+                        hasta convertirnos en una pastelería reconocida en nuestra comunidad.
+                        Trabajamos con ingredientes frescos, seleccionados cuidadosamente, y
+                        elaboramos cada producto de forma artesanal para garantizar su sabor
+                        y presentación. Nuestra misión es endulzar los momentos especiales de
+                        las familias, ofreciendo un servicio cercano, puntual y personalizado.
+                        Nuestra visión es consolidarnos como una marca de referencia en
+                        repostería, incorporando herramientas digitales como esta página web
+                        para que más personas puedan conocer nuestros productos, realizar sus
+                        pedidos con facilidad y comunicarse directamente con nosotros en
+                        cualquier momento.
+                    </p>
+                </div>
+                <div class="col-12 col-md-6 text-center">
+                
+                    <img src="/imagenes/pasteles.jpg"
+                         alt="Imagen representativa de la pastelería Dulce Hogar"
+                         class="img-fluid imagen-borde">
+                </div>
+            </article>
+        </section>
+
+        <!-- SECCIÓN SERVICIOS O PRODUCTOS (tarjetas) -->
+        <section id="servicios" class="container py-5">
+            <h2 class="titulo-seccion">Servicios o Productos</h2>
+            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+                <div class="col">
+                    <div class="card tarjeta-producto h-100 text-center p-3">
+                        <div class="icono-producto">🎂</div>
+                        <div class="card-body">
+                            <h3 class="card-title h5">Pasteles personalizados</h3>
+                            <p class="card-text">Diseños únicos para cumpleaños, bodas y celebraciones.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card tarjeta-producto h-100 text-center p-3">
+                        <div class="icono-producto">🧁</div>
+                        <div class="card-body">
+                            <h3 class="card-title h5">Cupcakes y galletas</h3>
+                            <p class="card-text">Decorados a mano, perfectos para regalar o compartir.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card tarjeta-producto h-100 text-center p-3">
+                        <div class="icono-producto">🍰</div>
+                        <div class="card-body">
+                            <h3 class="card-title h5">Postres individuales</h3>
+                            <p class="card-text">Tres leches, tiramisú y cheesecake en porciones listas para disfrutar.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card tarjeta-producto h-100 text-center p-3">
+                        <div class="icono-producto">🥐</div>
+                        <div class="card-body">
+                            <h3 class="card-title h5">Bocaditos para eventos</h3>
+                            <p class="card-text">Variedad de bocaditos dulces y salados para reuniones.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card tarjeta-producto h-100 text-center p-3">
+                        <div class="icono-producto">🚚</div>
+                        <div class="card-body">
+                            <h3 class="card-title h5">Entrega a domicilio</h3>
+                            <p class="card-text">Llevamos tu pedido fresco hasta la puerta de tu casa.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card tarjeta-producto h-100 text-center p-3">
+                        <div class="icono-producto">🎁</div>
+                        <div class="card-body">
+                            <h3 class="card-title h5">Cajas de regalo</h3>
+                            <p class="card-text">Combos de dulces presentados en cajas especiales.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN CONTACTO -->
+        <section id="contacto" class="container py-5">
+            <h2 class="titulo-seccion">Contacto</h2>
+            <div class="row g-4">
+
+                <!-- Formulario -->
+                <div class="col-12 col-lg-7">
+                    <form class="caja-contacto p-4" id="formContacto">
+                        <div class="mb-3">
+                            <label for="nombre" class="form-label">Nombre</label>
+                            <input type="text" class="form-control" id="nombre" placeholder="Tu nombre completo" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="correo" class="form-label">Correo electrónico</label>
+                            <input type="email" class="form-control" id="correo" placeholder="correo@ejemplo.com" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="asunto" class="form-label">Asunto</label>
+                            <input type="text" class="form-control" id="asunto" placeholder="Motivo de tu mensaje" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="mensaje" class="form-label">Mensaje</label>
+                            <textarea class="form-control" id="mensaje" rows="4" placeholder="Escribe tu mensaje aquí" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-rosa px-4">Enviar mensaje</button>
+                    </form>
+                </div>
+
+                <!-- Datos de contacto y enlaces -->
+                <div class="col-12 col-lg-5">
+                    <div class="caja-contacto p-4 h-100">
+                        <h3 class="h5 mb-3">Escríbenos o visítanos</h3>
+                        <p class="mb-1"><strong>Teléfono:</strong> <a href="tel:+593999999999">+593 99 999 9999</a></p>
+                        <p class="mb-3"><strong>Dirección:</strong> Calle Principal y Av. Central, Ciudad, País</p>
+                        <div class="d-grid gap-2">
+                            <a href="mailto:contacto@dulcehogar.com" class="btn btn-rosa">✉️ Enviar correo</a>
+                            <a href="https://www.facebook.com/" target="_blank" class="btn btn-outline-primary rounded-pill">Facebook</a>
+                            <a href="https://www.instagram.com/" target="_blank" class="btn btn-outline-danger rounded-pill">Instagram</a>
+                            <a href="https://www.tiktok.com/" target="_blank" class="btn btn-outline-dark rounded-pill">TikTok</a>
+                            <a href="https://www.google.com/maps" target="_blank" class="btn btn-outline-success rounded-pill">📍 Ver ubicación</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIDEO DE YOUTUBE (responsivo) -->
+        <section id="video" class="container py-5">
+            <h2 class="titulo-seccion">Video</h2>
+            <div class="row justify-content-center">
+                <div class="col-12 col-lg-8">
+                    <div class="ratio ratio-16x9">
+                        <iframe src="https://www.youtube.com/embed/wD-g_Gyn2I4?si=KwnxDmf6dV_NDoyl"
+                                title="YouTube video player"
+                                frameborder="0"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                referrerpolicy="strict-origin-when-cross-origin"
+                                allowfullscreen>
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- INFORMACIÓN COMPLEMENTARIA -->
+    <aside class="container pb-5">
+        <h2 class="titulo-seccion">Información importante</h2>
+        <div class="row g-4">
+            <div class="col-12 col-md-6">
+                <div class="info-aside p-3 h-100">
+                    <h3 class="h5">🕒 Horarios de atención</h3>
+                    <p class="mb-0">Lunes a viernes: 8:00 a 18:00<br>Sábados: 9:00 a 14:00</p>
+                </div>
+            </div>
+            <div class="col-12 col-md-6">
+                <div class="info-aside p-3 h-100">
+                    <h3 class="h5">🎉 Promoción del mes</h3>
+                    <p class="mb-0">10% de descuento en pasteles personalizados al reservar con una semana de anticipación.</p>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="pie text-center p-3">
+        <p class="m-3 mb-1">Desarrollado por: Jared Saul Agreda Granda</p>
+        <p class="m-3 mb-1">Asignatura: Desarrollo de aplicaciones web</p>
+        <p class="m-3 mt-1">Año: 2026</p>
+    </footer>
+
+    <!-- Bootstrap 5 (JavaScript) para el menú desplegable -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Mensaje de confirmación del formulario (no envía datos a ningún servidor) -->
+    <script>
+        document.getElementById('formContacto').addEventListener('submit', function (e) {
+            e.preventDefault();
+            alert('¡Gracias! Tu mensaje fue registrado.');
+            this.reset();
+        });
+    </script>
+
+</body>
+</html>
